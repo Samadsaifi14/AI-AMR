@@ -1,14 +1,14 @@
 # AI-AMR · AMR Research Lab
 
-A browser-local team lab for measured antibiotic susceptibility research. It trains and evaluates antibiotic-specific resistance models, audits source observations, exports reproducible runs, and explores development-only gene co-occurrence and geographic proximity.
+A browser-based research tool for exploring antibiotic resistance using laboratory data. The main workflow is simple: check the data, run the model, and review the results. Advanced research tools remain available separately.
 
-Live workspace: https://ai-amr.vercel.app/ · [Pune user guide](https://ai-amr.vercel.app/guide.html) · [Free tools](https://ai-amr.vercel.app/resources.html).
+Live workspace: https://ai-amr.vercel.app/ · [Simple user guide](https://ai-amr.vercel.app/guide.html) · [Free tools](https://ai-amr.vercel.app/resources.html).
 
 **India accuracy and clinical validity are not established.** The public India BioSample cohort has one eligible resistant isolate and no eligible susceptible isolate. The current native public-source challenge misses 3 of 29 resistant isolates; browser RF misses 15. The earlier 29-miss failure is archived. The lab displays failed operating points rather than treating them as successful validation. It does not predict human genetics or ethnicity from location.
 
 ## Team workflow
 
-Choose the synthetic fixture to test software behavior, or upload an authorized long-format AST CSV. Audit eligibility, pre-specify the split and operating threshold target, train, inspect the locked holdout result and export the ZIP before closing the tab. Each browser session processes its own data; there is no central database or shared persistent model. No paid inference API, server-side training or GPU service is used.
+Start with the generated practice example, or upload an authorized, de-identified laboratory CSV/Excel file. Check the data, run the analysis, review missed resistance and false alarms, then save the report. The browser keeps uploaded files on the user’s device.\n\nThe model learns from records with known laboratory outcomes. Data without known S/I/R outcomes can be explored for patterns, but cannot be used to calculate prediction accuracy. Unlabelled pattern discovery remains separate from the prediction model until it has been independently checked.
 
 [Team instructions](docs/TEAM_LAB.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Implementation plan](docs/ORIGINAL_IMPLEMENTATION_PLAN.md)
 

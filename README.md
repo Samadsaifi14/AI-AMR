@@ -10,6 +10,8 @@ Live workspace: https://ai-amr.vercel.app/ · [Simple user guide](https://ai-amr
 
 Start with the generated practice example, or upload an authorized, de-identified laboratory CSV/Excel file. Check the data, run the analysis, review missed resistance and false alarms, then save the report. The browser keeps uploaded files on the user’s device.
 
+The public page keeps only this simple flow visible: choose data, check it, run the analysis with recommended settings, review accuracy, save. Training/testing controls, model settings, batch tools, lab-bench tools, team tasks and the full benchmark evidence table are separated behind the **Research team tools** toggle and are hidden by default; the design is unchanged. After a run, an accuracy panel states how often the model was right on held-out isolates it had never seen, with the resistant-caught and missed counts first — never one headline percentage alone. The **random unseen sample** button draws at random from that run's held-out test isolates only; the browser bridge asserts zero overlap with training isolate IDs before presenting the pool, and the true laboratory result stays hidden until revealed.
+
 The model learns from records with known laboratory outcomes. Data without known S/I/R outcomes can be explored for patterns, but cannot be used to calculate prediction accuracy. Unlabelled pattern discovery remains separate from the prediction model until it has been independently checked.
 
 [Team instructions](docs/TEAM_LAB.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Implementation plan](docs/ORIGINAL_IMPLEMENTATION_PLAN.md) · [ANN + XAI guide](docs/ANN_XAI.md)

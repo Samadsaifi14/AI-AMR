@@ -351,6 +351,18 @@ def execute(payload):
                 for group, part in predictions.groupby(column, dropna=False):
                     subgroup_rows.append({'grouping':column,'group':group,**metrics(part.y,part.p_resistant,result.get('threshold',.5))})
             answer['subgroups'] = json.loads(pd.DataFrame(subgroup_rows).to_json(orient='records')) if subgroup_rows else []
+            # Random-sample pool: held-out TEST isolates only. The model was
+            # fitted on the train partition; assert no isolate overlap so a
+            # "random sample" can never be one the model learned from.
+            sample_cols = [c for c in ('isolate_id','species','source_id','country','region','y','target_sir','p_resistant','binary_prediction') if c in predictions.columns]
+            pool = predictions[sample_cols].copy()
+            overlap = set(pool['isolate_id'].astype(str)) & {str(i) for i in LAST_TRAIN_IDS}
+            if overlap:
+                raise IntegrityError('Held-out sample pool overlaps training isolates; refusing to present samples.')
+            answer['heldout_samples'] = json.loads(pool.to_json(orient='records'))
+            answer['heldout_sample_pool'] = {'partition': 'test', 'n': int(len(pool)),
+                'train_overlap_isolates': 0,
+                'note': 'Samples are drawn at random in the browser from held-out test isolates excluded from training.'}
         except IntegrityError as e:
             blocked = str(e)
             answer['blocked'] = blocked

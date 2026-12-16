@@ -180,3 +180,7 @@ iframe{width:100%;height:720px;border:1px solid var(--line);background:#fff;marg
 @media(max-width:440px){.quick-resources{grid-template-columns:1fr}.journey{gap:7px}.journey li{padding:9px}.journey p{line-height:1.35}.mic-grid{grid-template-columns:1fr}.run-stages li small{font-size:9px}.run-heading>span{font-size:11px}.section-title>span{width:34px;height:34px;flex-basis:34px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{aside,.hero-visual,button,.quick-resources{display:none!important}main{margin:0;padding:0}section{break-inside:avoid}a{color:inherit}}
+
+.research-only[hidden]{display:none!important}
+#accuracy-panel{margin:1rem 0}
+#random-sample-box{margin:1rem 0}

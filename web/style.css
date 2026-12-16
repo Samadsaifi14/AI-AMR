@@ -184,3 +184,27 @@ iframe{width:100%;height:720px;border:1px solid var(--line);background:#fff;marg
 .research-only[hidden]{display:none!important}
 #accuracy-panel{margin:1rem 0}
 #random-sample-box{margin:1rem 0}
+
+/* Introduction, feature guide and guided tour */
+.introduction .feature-guide-title{margin:34px 0 6px}
+.link-button{min-height:0;padding:0;border:0;background:none;color:var(--green);font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link-button:hover{background:none;color:var(--green-deep)}
+aside nav button{display:flex;align-items:center;gap:10px;padding:10px 11px;border:0;border-radius:8px;background:none;color:#d7e7dd;font-size:13px;font-weight:400;text-align:left;min-height:0}
+aside nav button:hover,aside nav button:focus-visible{background:rgb(255 255 255 / .1);color:#fff}
+.tour-highlight{position:absolute;z-index:60;pointer-events:none;border:3px solid var(--green);border-radius:14px;box-shadow:0 0 0 6px rgb(23 104 79 / .18);transition:top var(--motion-short) var(--motion-ease),left var(--motion-short) var(--motion-ease),width var(--motion-short) var(--motion-ease),height var(--motion-short) var(--motion-ease)}
+.tour-card{position:fixed;z-index:70;right:22px;bottom:22px;width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 44px);overflow:auto;background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;box-shadow:var(--shadow);padding:20px 22px}
+.tour-card h3{margin:0 0 10px}
+.tour-card p{margin:0 0 10px;font-size:14px;color:var(--ink-soft)}
+.tour-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.tour-close{min-height:36px;width:36px;padding:0;border-radius:50%;font-size:18px;line-height:1;flex:0 0 36px}
+.tour-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:14px}
+.tour-skip{margin-right:auto;border:0;background:none;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.tour-invite{position:fixed;z-index:70;left:22px;bottom:22px;width:min(340px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px}
+.tour-invite p{margin:0;font-size:14px;color:var(--ink-soft)}
+@media (max-width:720px){
+  .tour-card{right:16px;left:16px;bottom:16px;width:auto}
+  .tour-invite{left:16px;right:16px;bottom:16px;width:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .tour-highlight{transition:none}
+}

@@ -8,9 +8,11 @@ Live workspace: https://ai-amr.vercel.app/ · [Simple user guide](https://ai-amr
 
 ## Team workflow
 
-Start with the generated practice example, or upload an authorized, de-identified laboratory CSV/Excel file. Check the data, run the analysis, review missed resistance and false alarms, then save the report. The browser keeps uploaded files on the user’s device.\n\nThe model learns from records with known laboratory outcomes. Data without known S/I/R outcomes can be explored for patterns, but cannot be used to calculate prediction accuracy. Unlabelled pattern discovery remains separate from the prediction model until it has been independently checked.
+Start with the generated practice example, or upload an authorized, de-identified laboratory CSV/Excel file. Check the data, run the analysis, review missed resistance and false alarms, then save the report. The browser keeps uploaded files on the user’s device.
 
-[Team instructions](docs/TEAM_LAB.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Implementation plan](docs/ORIGINAL_IMPLEMENTATION_PLAN.md)
+The model learns from records with known laboratory outcomes. Data without known S/I/R outcomes can be explored for patterns, but cannot be used to calculate prediction accuracy. Unlabelled pattern discovery remains separate from the prediction model until it has been independently checked.
+
+[Team instructions](docs/TEAM_LAB.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Implementation plan](docs/ORIGINAL_IMPLEMENTATION_PLAN.md) · [ANN + XAI guide](docs/ANN_XAI.md)
 
 ## Build the website
 
@@ -50,6 +52,10 @@ python -m amr_discovery run --data data/raw/ncbi_kp_human/observations.csv --con
 ```
 
 Do not reuse a test set to tune model selection or thresholds. A new independently recruited cohort is required for confirmatory validation. Joblib files should only be loaded from trusted experiments with compatible package versions; the web app does not accept model-file uploads.
+
+## ANN challenger + Explainable AI
+
+The optional native-Python workflow adds a compact artificial neural network (MLP) as an experimental challenger and produces global/local SHAP, local LIME and grouped permutation explanations. It does not replace the selected baseline or change the browser prediction model. See [docs/ANN_XAI.md](docs/ANN_XAI.md) for the data gates, output files and limitations.
 
 ## GitHub and Vercel
 

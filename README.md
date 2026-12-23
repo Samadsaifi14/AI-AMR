@@ -18,6 +18,8 @@ The model learns from records with known laboratory outcomes. Data without known
 
 [Team instructions](docs/TEAM_LAB.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Implementation plan](docs/ORIGINAL_IMPLEMENTATION_PLAN.md) · [ANN + XAI guide](docs/ANN_XAI.md)
 
+Performance: the app is static and browser-local (no database, so there are no N+1 queries or table indexes to add). Bundled dataset CSVs and configs are fetched once per page session and memoised, so repeat check/train/validate runs do not re-download them (the public cohort CSV is about 5.7 MB); Vercel serves data/config files with a one-hour cache and scripts/styles with a short cache, both with stale-while-revalidate because filenames are not content-hashed. The Excel unzip library loads only when an `.xlsx` file is chosen, the Python analysis engine still downloads only when a run starts, and the held-out curves image lazy-loads. Toggles and the random held-out sample respond instantly from in-memory state; predictions are never shown optimistically — the panel shows a computing state until the real model result returns, and an error state if it fails.
+
 ## Build the website
 
 Requires Node 20 or newer. The build uses the pinned fflate package to produce the current source download; no frontend framework is required.

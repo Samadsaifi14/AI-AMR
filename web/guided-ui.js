@@ -121,7 +121,7 @@
     if(!file)return;if(file.size>10*1024*1024){status('Files must be 10 MB or smaller in the browser. Use the local Python importer for larger files.',true);return;}
     try{
       let rows;
-      if(file.name.toLowerCase().endsWith('.xlsx'))rows=importer.parseWorkbook(await file.arrayBuffer());
+      if(file.name.toLowerCase().endsWith('.xlsx')){status('Opening Excel workbook on this device…');rows=await importer.parseWorkbook(await file.arrayBuffer());}
       else if(file.name.toLowerCase().endsWith('.csv'))rows=importer.parseCSV(await file.text());
       else throw new Error('Choose a .csv or .xlsx file.');
       const source=importer.inspect(rows);window.__uploadState={file,fileName:file.name,source,normalizedCsv:'',mapping:null};window.__restoredCsv='';preparedCsv=null;invalidateSession();document.dispatchEvent(new CustomEvent('amr:upload-selected'));openMapping(file,source);status('File opened locally. Review and confirm the column mapping; no values have been changed.');

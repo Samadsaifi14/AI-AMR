@@ -30,4 +30,10 @@ for(const page of ['guide.html','resources.html']){const document=fs.readFileSyn
 for (const name of ['app.js','worker.js','onboarding.js','learning-ui.js','guided-ui.js','tour.js']) {
   execFileSync(process.execPath,['--check',path.join(dist,name)]);
 }
+assert(!html.includes('src="fflate.js"'),'Excel library must stay lazy-loaded, not in initial page scripts');
+assert(fs.readFileSync(path.join(dist,'ast-import.js'),'utf8').includes("script.src='fflate.js'"),'Excel library lazy loader missing');
+assert(app.includes('assetCache'),'Bundled dataset/config memoisation missing');
+assert(app.includes('loading="lazy"'),'Result curves image must lazy-load');
+const vercel=JSON.parse(fs.readFileSync(path.join(root,'vercel.json'),'utf8'));
+assert(JSON.stringify(vercel.headers).includes('stale-while-revalidate'),'Cache headers missing');
 console.log('PASS: generated modules, asset links, unique IDs and JavaScript syntax.');

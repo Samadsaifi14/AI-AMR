@@ -37,8 +37,17 @@
   function toCSV(rows) { return rows.map(row=>row.map(quote).join(',')).join('\n')+'\n'; }
   function columnIndex(reference){let value=0;for(const ch of reference.match(/^[A-Z]+/i)?.[0]||''){value=value*26+ch.toUpperCase().charCodeAt(0)-64;}return value-1;}
   function xmlDoc(bytes){const doc=new DOMParser().parseFromString(new TextDecoder().decode(bytes),'application/xml');if(doc.querySelector('parsererror'))throw new Error('The workbook contains an unreadable XML part.');return doc;}
-  function parseWorkbook(buffer){
-    if(!window.fflate)throw new Error('The local Excel reader did not load. Refresh the page and try again.');
+  let fflateLoad=null;
+  function loadFflate(){
+    /* The Excel unzip library (~33 KB) is only needed for .xlsx uploads, so it
+       is lazy-loaded on first use instead of on every page load. A failed load
+       is evicted so a later attempt can retry. */
+    if(window.fflate)return Promise.resolve(window.fflate);
+    if(!fflateLoad){fflateLoad=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='fflate.js';script.onload=()=>window.fflate?resolve(window.fflate):reject(new Error('The local Excel reader did not load. Refresh the page and try again.'));script.onerror=()=>reject(new Error('The local Excel reader could not be downloaded. Check your connection and try the Excel file again, or save it as CSV.'));document.head.append(script);});fflateLoad.catch(()=>{fflateLoad=null;});}
+    return fflateLoad;
+  }
+  async function parseWorkbook(buffer){
+    await loadFflate();
     const files=window.fflate.unzipSync(new Uint8Array(buffer));
     const get=path=>{const item=files[path];if(!item)throw new Error('Workbook is missing '+path+'.');return item;};
     const workbook=xmlDoc(get('xl/workbook.xml'));

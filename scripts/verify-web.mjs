@@ -36,4 +36,20 @@ assert(app.includes('assetCache'),'Bundled dataset/config memoisation missing');
 assert(app.includes('loading="lazy"'),'Result curves image must lazy-load');
 const vercel=JSON.parse(fs.readFileSync(path.join(root,'vercel.json'),'utf8'));
 assert(JSON.stringify(vercel.headers).includes('stale-while-revalidate'),'Cache headers missing');
+// Design-polish guards (clarity only): share preview meta, favicon, no sideways
+// page scroll, svh rail, focus ring, slashed-zero mono, one-line buttons.
+for (const page of ['index.html','guide.html','resources.html']) {
+  const doc = fs.readFileSync(path.join(dist,page),'utf8');
+  for (const needle of ['name="description"','property="og:title"','property="og:description"','name="twitter:card"','name="theme-color"','rel="icon" href="favicon.svg"','rel="canonical"']) {
+    assert(doc.includes(needle), page+' missing '+needle);
+  }
+}
+assert(fs.existsSync(path.join(dist,'favicon.svg')),'favicon.svg missing from build');
+const css = fs.readFileSync(path.join(dist,'style.css'),'utf8');
+for (const needle of ['overflow-x:clip','100svh',':focus-visible','slashed-zero','button{white-space:nowrap','::selection','hanging-punctuation']) {
+  assert(css.includes(needle),'style.css missing '+needle);
+}
+assert(!css.includes('transition:top'),'tour highlight must move by transform, not layout properties');
+assert(fs.readFileSync(path.join(dist,'tour.js'),'utf8').includes('requestAnimationFrame'),'tour highlight must be rAF-throttled');
+assert(app.includes("aria-current"),'run stages must state current step in words/ARIA, not colour alone');
 console.log('PASS: generated modules, asset links, unique IDs and JavaScript syntax.');

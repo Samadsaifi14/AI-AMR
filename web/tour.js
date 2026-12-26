@@ -88,16 +88,20 @@
     return node;
   }
 
+  let highlightFrame = 0;
   function positionHighlight() {
     if (!highlight || index < 0) return;
     const target = document.querySelector(steps[index].target);
     if (!target) return;
     const rect = target.getBoundingClientRect();
     const pad = 8;
-    highlight.style.top = (rect.top + window.scrollY - pad) + 'px';
-    highlight.style.left = (rect.left + window.scrollX - pad) + 'px';
+    highlight.style.transform = 'translate(' + (rect.left + window.scrollX - pad) + 'px,' + (rect.top + window.scrollY - pad) + 'px)';
     highlight.style.width = (rect.width + pad * 2) + 'px';
     highlight.style.height = (rect.height + pad * 2) + 'px';
+  }
+  function queueHighlight() {
+    if (highlightFrame) return;
+    highlightFrame = window.requestAnimationFrame(() => { highlightFrame = 0; positionHighlight(); });
   }
 
   function render() {
@@ -168,20 +172,22 @@
     document.body.append(card);
     index = 0;
     render();
-    window.addEventListener('resize', positionHighlight);
-    window.addEventListener('scroll', positionHighlight, { passive: true });
+    window.addEventListener('resize', queueHighlight);
+    window.addEventListener('scroll', queueHighlight, { passive: true });
     document.addEventListener('keydown', onKey);
   }
 
   function end() {
     markSeen();
+    if (highlightFrame) window.cancelAnimationFrame(highlightFrame);
+    highlightFrame = 0;
     if (highlight) highlight.remove();
     if (card) card.remove();
     highlight = null;
     card = null;
     index = -1;
-    window.removeEventListener('resize', positionHighlight);
-    window.removeEventListener('scroll', positionHighlight);
+    window.removeEventListener('resize', queueHighlight);
+    window.removeEventListener('scroll', queueHighlight);
     document.removeEventListener('keydown', onKey);
     if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
   }
